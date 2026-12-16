@@ -66,12 +66,13 @@ button:hover {
   color: #1e3c72;
 }
 
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+/* Loading & Error */
+.loading {
+  color: #1e3c72;
+  margin-top: 15px;
+  font-weight: bold;
 }
 
-/* Error */
 .error {
   color: red;
   margin-top: 15px;
@@ -84,7 +85,11 @@ button:disabled {
 }
 
 .mood {
-  color: #ff6b6b;
+  display: inline-block;
+  padding: 2px 14px;
+  border: 2px solid #66a6ff;
+  border-radius: 999px;
+  color: #1e3c72;
   text-transform: capitalize;
 }
 
@@ -119,4 +124,88 @@ button:disabled {
   margin: 0;
   color: #555;
   font-style: italic;
+}
+
+/* Character counter */
+.counter {
+  text-align: right;
+  font-size: 12px;
+  color: #777;
+  margin: -8px 0 10px 0;
+}
+
+/* Confidence bar */
+.confidence {
+  max-width: 320px;
+  margin: 0 auto 15px auto;
+  font-size: 14px;
+  color: #444;
+}
+
+.bar {
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s;
+}
+
+/* Low-confidence hint */
+.hint {
+  background: #fff8e1;
+  border: 1px solid #ffe08a;
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: #6b5200;
+  font-size: 14px;
+}
+
+/* Mood chip on song cards */
+.chip {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 1px 10px;
+  border: 1px solid #66a6ff;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #1e3c72;
+  text-transform: capitalize;
+}
+
+/* YouTube / Spotify links */
+.links {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.links a {
+  color: #1e3c72;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+/* Secondary (shuffle) button */
+button.secondary {
+  margin-top: 25px;
+  background-color: transparent;
+  color: #1e3c72;
+  border: 2px solid #1e3c72;
+}
+
+button.secondary:hover {
+  background-color: #1e3c72;
+  color: white;
 }

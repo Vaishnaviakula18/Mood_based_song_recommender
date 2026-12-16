@@ -6,9 +6,12 @@ A full-stack web app that reads how you feel from a sentence and recommends song
 
 - 📝 Type how you feel in plain English, e.g. *"I feel so alone tonight"*
 - 🤖 NLP model detects one of 15 moods: happy, sad, lonely, angry, calm, relaxed, energetic, excited, motivated, nostalgic, romantic, playful, party, cool, flirty
-- 🎶 Returns 5 random songs from a 228-song database that match the detected mood
-- ⚡ Flask REST API with input validation
-- 🎨 Clean React interface with song cards and loading and error states
+- 🎶 Returns 5 songs from a 228-song database that match the detected mood. Songs whose lyrics overlap your words are picked more often.
+- 📊 Shows a **confidence score**. When the model is unsure (below 50%), it blends songs from the top two moods and tells you
+- 🔀 **Shuffle** button for a fresh set of songs without retyping
+- ▶ YouTube and Spotify search links on every song card
+- ⚡ Fast Flask REST API with input validation (about 2 ms per request)
+- 🎨 Clean React interface with mood colours, a character counter, Enter-to-submit, and loading and error states
 
 ## 🛠️ Tech Stack
 
@@ -89,13 +92,19 @@ Response:
 ```json
 {
   "mood": "lonely",
+  "confidence": 0.96,
+  "uncertain": false,
+  "alternatives": [
+    { "mood": "sad", "confidence": 0.02 },
+    { "mood": "happy", "confidence": 0.01 }
+  ],
   "recommendations": [
-    { "song_name": "Stay With Me", "artist": "Sam Smith" }
+    { "song_name": "Stay With Me", "artist": "Sam Smith", "mood": "lonely" }
   ]
 }
 ```
 
-An empty or missing `text` returns `400` with `{ "error": "No text provided" }`.
+An empty or missing `text` returns `400` with `{ "error": "No text provided" }`. Text longer than 500 characters also returns `400`.
 
 ## 🧩 Troubleshooting
 
@@ -107,15 +116,19 @@ An empty or missing `text` returns `400` with `{ "error": "No text provided" }`.
 
 **Model warnings after updating scikit-learn**: re-run `python train_model.py`.
 
+**Auto-reload while developing the backend**: run `FLASK_DEBUG=1 python app_backend.py`. Debug mode is off by default.
+
 ## 📈 Model Notes
 
-The model reaches roughly 60% accuracy on a held-out test set. This is lower than it sounds because many moods overlap (calm vs relaxed, happy vs excited). The best way to improve it is to add more example sentences to `backend/mood_data.csv` and run `python train_model.py` again.
+The model is trained on 446 example sentences across 15 moods. Its 5-fold cross-validated accuracy is about **66%**, which is lower than it sounds because many moods overlap (calm vs relaxed, happy vs excited). Predictions with a confidence of 50% or more are right about 87% of the time, and the correct mood is in the model's top two guesses about 78% of the time. That's why the app blends two moods when it isn't sure.
 
-Song moods in `songs.csv` that the model can't predict (for example *melancholic*) are mapped to the closest predictable mood in `MOOD_ALIASES` inside `app_backend.py`. You can edit that mapping.
+The best way to improve it is to add more example sentences to `backend/mood_data.csv`, then run `python train_model.py` again.
+
+Song moods in `songs.csv` that the model can't predict (for example *melancholic*) are mapped to the closest predictable mood in `MOOD_ALIASES` inside `app_backend.py`. You can edit that mapping. Some moods have only a few songs (for example *flirty* has 1 and *cool* has 2), so adding songs to those moods in `songs.csv` will make results more varied.
 
 ## 🔮 Future Improvements
 
-- Larger training dataset or a transformer-based model
-- Spotify or YouTube links on each song card
+- Sentence embeddings or a transformer-based model for better understanding
+- More songs for the thin moods (flirty, cool, lonely)
 - Mood history and favourites
 - Deployment (Render or Vercel)
